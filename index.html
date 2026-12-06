@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roomly — Réservation</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+    <a class="logo" href="#"><span>R</span> Roomly</a>
+    <nav>
+        <a href="#home">Accueil</a>
+        <a href="#salles">Nos salles</a>
+        <a href="#reservation">Réserver</a>
+        <a href="#gestion">Gestion</a>
+        <a href="#waiting-section">File d'attente</a>
+    </nav>
+    <button class="header-btn" onclick="document.querySelector('#reservation').scrollIntoView({behavior:'smooth'})">Réserver maintenant ↗</button>
+</header>
+<main>
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <small class="kicker">RÉSERVATION D'ESPACES PROFESSIONNELS</small>
+            <h1>Le bon espace<br>pour <em>vos idées.</em></h1>
+            <p>Organisez vos réunions dans des espaces adaptés. Consultez les salles, choisissez votre créneau et obtenez votre tarif instantanément.</p>
+            <button class="primary" onclick="document.querySelector('#reservation').scrollIntoView({behavior:'smooth'})">Créer une réservation <b>↗</b></button>
+            <div class="assurance">✓ Disponibilité vérifiée &nbsp; ✓ Prix transparent</div></div>
+            <div class="hero-panel">
+                <div class="panel-top">
+                    <div><small>ESPACE CLIENT</small><h3>Votre planning</h3>
+                    </div>
+                    <span class="status">● Actif</span>
+                </div>
+                <div class="panel-numbers">
+                    <div>
+                        <small>Réservations enregistrées</small>
+                        <strong id="heroCount">0</strong>
+                        
+                    </div>
+                    <div>
+                        <small>Chiffre d'affaires</small>
+                        <strong id="heroRevenue">0 <i>DT</i></strong>
+                        
+                    </div>
+                </div>
+                <div class="preview">
+                    <b>Votre prochaine réservation</b>
+                    <div id="nextReservation" class="empty-preview">Vos réservations apparaîtront ici après confirmation.</div>
+                </div>
+        </div>
+     </section>
+    <section class="section" id="salles">
+        <div class="section-title">
+            <small class="kicker">NOS ESPACES</small>
+            <h2>Des salles pour chaque besoin</h2>
+        </div>
+        <div class="room-grid" id="roomCards"></div>
+    </section>
+
+    <section class="booking-section" id="reservation">
+        <div class="booking-intro">
+            <small class="kicker">RÉSERVATION EN LIGNE</small>
+            <h2>Réservez votre salle</h2>
+            <div class="steps">
+                <span>01 <b>Informations</b></span>
+                <span>02 <b>Disponibilité</b></span>
+                <span>03 <b>Confirmation</b></span>
+            </div>
+        </div>
+    <form id="bookingForm" class="booking-form">
+        <div class="form-head">
+            <div>
+                <small>FORMULAIRE</small>
+                <h3>Nouvelle réservation</h3>
+            </div>
+            <span class="required">* Champs obligatoires</span>
+        </div>
+        <div class="fields">
+            <label>Nom du client *<input id="client" required maxlength="80" placeholder="Ex. Mariem Ben Ali"></label>
+            <label>Salle *<select id="room" required></select></label>
+            <label>Date *<input id="date" type="date" required></label>
+            <label>Nombre de personnes *<input id="people" type="number" min="1" required value="4"></label>
+            <label>Heure de début *<select id="start" required></select></label>
+            <label>Heure de fin *<select id="end" required></select></label>
+        </div>
+        <div class="quote">
+            <div></div>
+            <strong id="total">0.00 <small>DT</small></strong>
+        </div>
+        <div class="form-actions">
+            <p id="formMessage" role="status"></p>
+            <button class="primary" type="submit">Confirmer la réservation <b>→</b></button>
+        </div>
+        
+    </form>
+    </section>
+
+    <section class="management section" id="gestion">
+        <div class="section-title">
+            <small class="kicker">ESPACE ADMINISTRATEUR</small>
+            <h2>Gestion & statistiques</h2>
+        </div>
+        <div class="admin-grid">
+            <article class="admin-card">
+                <h3>Ajouter une salle</h3>
+                <form id="roomForm">
+                    <label>Nom<input id="newRoomName" required placeholder="Salle Atlas"></label>
+                    <div class="two">
+                        <label>Capacité<input id="newRoomCapacity" type="number" min="1" required value="10"></label>
+                        <label>Tarif DT/h<input id="newRoomRate" type="number" min="0" step=".5" required value="35"></label>
+                    </div>
+                    <label>Équipements<input id="newRoomEquip" placeholder="Projecteur, Wi-Fi"></label>
+                    <button class="secondary" type="submit">Ajouter la salle +</button>
+                </form>
+            </article>
+            <article class="admin-card">
+                <h3>Statistiques</h3>
+                <div class="stat-line">
+                    <span>Réservations enregistrées</span>
+                    <b id="statCount">0</b>
+                </div>
+                <div class="stat-line">
+                    <span>Chiffre d'affaires total</span>
+                    <b id="statRevenue">0.00 DT</b>
+                </div>
+                <div class="stat-line">
+                    <span>Salle la plus populaire</span>
+                    <b id="statPopular">—</b>
+                </div>
+                <button class="secondary" id="exportBtn">Exporter les réservations CSV ↓</button>
+                <button class="text-btn" id="clearBtn">Réinitialiser les données de démonstration</button>
+            </article>
+        </div>
+        <div class="reservation-list">
+            <div class="list-head">
+                <h3>Réservations</h3>
+                <button class="secondary small" id="invoiceBtn">Facture de la dernière réservation</button>
+            </div>
+            <div id="reservationRows"></div>
+        </div>
+    </section>
+
+    <section id="waiting-section" class="section">
+    <h2>File d'attente</h2>
+    <div class="waiting-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Client</th>
+                    <th>Salle</th>
+                    <th>Date</th>
+                    <th>Début</th>
+                    <th>Fin</th>
+                    <th>Personnes</th>
+                </tr>
+            </thead>
+
+            <tbody id="waitingRows">
+                <!-- Les demandes seront ajoutées ici -->
+            </tbody>
+        </table>
+    </div>
+</section>
+</main><footer><a class="logo" href="#"></small></footer><script src="app.js"></script></body></html>
